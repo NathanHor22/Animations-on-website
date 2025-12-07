@@ -1,5 +1,6 @@
-let playerState = 'idle';
 const canva = document.getElementById('myCanvas');
+
+//setup the dropdown bar to allow people to switch between animations
 const dropdown = document.getElementById('animations');
 dropdown .addEventListener('change', function(e){
     playerState = e.target.value;
@@ -15,6 +16,9 @@ const playerImage = new Image();
 playerImage.src = 'shadow_dog.png';
 const spriteWidth = 575;
 const spriteHeight = 523;
+
+//start with idle state when you load the page
+let playerState = 'idle';
 let gameFrame = 0;
 const staggerFrames = 6; //slowing down the animation speed
 const spriteAnimations = [];
