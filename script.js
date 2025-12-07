@@ -1,4 +1,9 @@
+let playerState = 'idle';
 const canva = document.getElementById('myCanvas');
+const dropdown = document.getElementById('animations');
+dropdown .addEventListener('change', function(e){
+    playerState = e.target.value;
+});
 const ctx = canva.getContext('2d');
 console.log(ctx);
 
@@ -11,7 +16,7 @@ playerImage.src = 'shadow_dog.png';
 const spriteWidth = 575;
 const spriteHeight = 523;
 let gameFrame = 0;
-const staggerFrames = 5; //slowing down the animation speed
+const staggerFrames = 6; //slowing down the animation speed
 const spriteAnimations = [];
 const animationStates = [
     {
@@ -74,9 +79,9 @@ function animate(){
     //clear old paint, specificing if we want to clear the whole canvas
     ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
     //ctx.drawImage(image, sx, sy, sw, sh, dx, dy, dw, dh); (reference)
-    let position  = Math.floor(gameFrame/staggerFrames) % spriteAnimations['idle'].loc.length;
+    let position  = Math.floor(gameFrame/staggerFrames) % spriteAnimations[playerState].loc.length;
     let frameX = spriteWidth * position;
-    let frameY = spriteAnimations['run'].loc[position].y;
+    let frameY = spriteAnimations[playerState].loc[position].y;
     ctx.drawImage(playerImage, frameX , frameY , spriteWidth, spriteHeight, 0, 0, spriteWidth, spriteHeight);
 
     gameFrame++;
